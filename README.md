@@ -3,7 +3,7 @@
   <h1>AutoTagger 音乐元数据工坊</h1>
   <p><strong>全自动音乐元数据刮削与标签编辑工具</strong></p>
   <p>
-    <img alt="平台" src="https://img.shields.io/badge/平台-Windows%2010%2F11%20·%20macOS%2010.15%2B-2f6f9f">
+    <img alt="平台" src="https://img.shields.io/badge/平台-Windows%2010%2F11%20便携版-2f6f9f">
     <img alt="版本" src="https://img.shields.io/badge/版本-v1.5.0-1f7a3b">
     <img alt="协议" src="https://img.shields.io/badge/协议-GPL--3.0--only-555555">
   </p>
@@ -11,7 +11,7 @@
 
 AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签编辑工具，帮助你把本地音乐库整理得规范、完整、便于播放器识别。它可以自动匹配多个音乐数据源，批量补全歌名、歌手、专辑、年份、作词、作曲、流派等元数据，写入音频内嵌标签，内嵌或导出封面，下载并整理 LRC 歌词，还可以按规则批量重命名和整理歌曲文件。
 
-> 支持 **Windows 10 / 11（x64）** 与 **macOS 10.15 Catalina 及以上（Intel x86_64 与 Apple Silicon arm64 通用）**。当前版本 **v1.5.0**，仅提供便携版，不提供 Linux 版本。
+> 支持 **Windows 10 / 11（x64）**，当前版本 **v1.5.0**，仅提供单文件便携版，无需安装；不提供安装版、macOS 或 Linux 版本。
 
 ## 下载
 
@@ -25,7 +25,7 @@ AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签
 
 - Windows 便携版是单文件 exe，双击即可运行，无需安装。
 - 每个版本同时提供源码压缩包与使用说明文档，可在对应 Release 中下载。
-- 当前 Releases 仅提供 Windows 便携版；macOS 版本暂不提供下载。
+- 当前仅提供 Windows 10/11 便携版，不提供 macOS、Linux 或安装版。
 
 ## 软件截图
 
@@ -58,7 +58,7 @@ AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签
 - **LRC 歌词管理**：自动匹配歌词源并另存为 `.lrc`，支持覆盖保存、时间轴清理、空白行清理、简繁转换和中英双语排版。
 - **批量重命名与整理**：默认重命名格式为 `歌曲名 - 歌手`；可按歌手或按专辑整理歌曲文件，LRC 始终跟随歌曲原文件，封面 `picture` 文件夹与歌手/专辑文件夹并列。
 - **本地运行**：所有音频处理都在本机完成，不需要上传音乐文件；软件不会收集你的音乐文件内容。
-- **双平台支持（v1.5.0）**：Windows 10/11 x64 与 macOS 10.15+（Intel + M 系列通用）均可使用便携版。
+- **Windows 便携版（v1.5.0）**：支持 Windows 10/11 x64，单文件 exe，双击即用，无需安装。
 
 ## 默认设置
 
@@ -73,8 +73,8 @@ AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签
 
 ## 版本历史
 
-- **v1.5.0**：新增 macOS 10.15+ 通用版（Intel x86_64 + Apple Silicon arm64）；支持 Windows 与 macOS 便携版；不再提供 Linux；帮助菜单保留作者 QQ 730494540。
-- **v1.4.0**：帮助菜单加入作者 QQ 730494540；提供 Windows 便携版、安装版和源码编写版。
+- **v1.5.0**：支持 Windows 10/11 x64 便携版，单文件 exe，双击即用；不再提供 Linux 版本；帮助菜单保留作者 QQ 730494540。
+- **v1.4.0**：帮助菜单加入作者 QQ 730494540；提供 Windows 便携版与源码编写版。
 - **v1.3.1**：按用户指定的设置截图确定默认设置与“歌曲文件整理”规则（默认不整理；LRC 跟随歌曲文件；`picture` 与歌手/专辑文件夹并列；重命名默认“歌曲名 - 歌手”）。
 - **v1.3.0**：重构设置界面与元数据刮削流程。
 
@@ -88,35 +88,25 @@ AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签
 
 ## 从源码运行
 
-需要 Python 3.10 及以上版本：
+需要 Python 3.10 及以上版本（Windows）：
 
-```bash
+```powershell
 python -m venv .venv
-# Windows:
 .venv\Scripts\activate
-# macOS:
-source .venv/bin/activate
-
 pip install -r requirements.txt
 python app.py
 ```
 
 ## 构建便携版
 
-Windows 便携版：
+在 Windows 上执行：
 
 ```powershell
 pip install -r requirements.txt
 python -m PyInstaller --clean --noconfirm AutoTagger.spec
 ```
 
-macOS 通用便携版需要在 macOS 上使用 Python 3.11 universal2 构建：
-
-```bash
-bash build_macos.sh
-```
-
-构建说明详见 v1.5.0 源码目录中的 `README.md`，以及 [docs/使用说明-macOS.txt](docs/使用说明-macOS.txt)。
+构建产物为 `dist/AutoTagger.exe`，重命名为 `AutoTagger-便携版-v1.5.0-Windows.exe`。当前仅发布 Windows 便携版。
 
 ## 开源协议与第三方组件
 
