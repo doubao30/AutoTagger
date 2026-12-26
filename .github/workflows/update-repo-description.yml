@@ -1,0 +1,31 @@
+name: Update repository description
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-repo-description.yml'
+  workflow_dispatch:
+
+permissions: write-all
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update repository description
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -x
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          desc = 'AutoTagger 音乐元数据工坊——全自动音乐元数据刮削与标签编辑工具：自动匹配多个音乐数据源，批量补全歌曲标签、封面与 LRC 歌词，提供 Windows 10/11 便携版。'
+          req = urllib.request.Request('https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'], data=json.dumps({'description': desc}).encode(), method='PATCH', headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'User-Agent': 'AutoTagger-Meta', 'Content-Type': 'application/json'})
+          try:
+              r = urllib.request.urlopen(req, timeout=30)
+              print('STATUS', r.status, json.load(r).get('description'))
+          except urllib.error.HTTPError as e:
+              print('HTTP ERROR', e.code, e.read().decode())
+              raise
+          PY
