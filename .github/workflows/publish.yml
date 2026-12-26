@@ -18,48 +18,30 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Download and commit repository files
-        run: |
-          set -euxo pipefail
-          mkdir -p _download
-          curl -fL --retry 10 --retry-delay 5 -o _download/repo.zip "https://aka.doubaocdn.com/s/J6RTNPXxCZ"
-          unzip -q -o _download/repo.zip -d _repo
-          cp -a _repo/. .
-          rm -rf _download _repo
-          git config user.name "AutoTagger Publisher"
-          git config user.email "doubao30@users.noreply.github.com"
-          git add -A
-          if ! git diff --cached --quiet; then
-            git commit -m "Upload AutoTagger source, assets, docs and screenshots"
-            git push
-          fi
-
       - name: Download release assets
         run: |
           set -euxo pipefail
           mkdir -p _rel
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-源码+exe-v1.3.1.zip" "https://aka.doubaocdn.com/s/0cA89MfnCk"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-便携版-v1.4.0.exe" "https://aka.doubaocdn.com/s/4sHDVrmLob"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-安装版-v1.4.0.exe" "https://aka.doubaocdn.com/s/kQEvEvePNV"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-源码编写版-v1.4.0.zip" "https://aka.doubaocdn.com/s/d9w0W2RuOI"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-使用说明与交付文档-v1.4.0.docx" "https://aka.doubaocdn.com/s/JFX5vDUKp9"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-便携版-v1.5.0-Windows.exe" "https://aka.doubaocdn.com/s/fAAwa1N4bZ"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-安装版-v1.5.0-Windows.exe" "https://aka.doubaocdn.com/s/RV0bZYZzdw"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-源码编写版-v1.5.0.zip" "https://aka.doubaocdn.com/s/nm256saFd7"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-使用说明与交付文档-v1.5.0.docx" "https://aka.doubaocdn.com/s/KW9TUIsJoc"
+          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.3.1-source-and-portable-win.zip" "https://aka.doubaocdn.com/s/0cA89MfnCk"
+          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.4.0-portable-win.exe" "https://aka.doubaocdn.com/s/4sHDVrmLob"
+          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.4.0-installer-win.exe" "https://aka.doubaocdn.com/s/kQEvEvePNV"
+          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.4.0-source.zip" "https://aka.doubaocdn.com/s/d9w0W2RuOI"
+          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.4.0-docs.docx" "https://aka.doubaocdn.com/s/JFX5vDUKp9"
+          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.5.0-portable-win.exe" "https://aka.doubaocdn.com/s/fAAwa1N4bZ"
+          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.5.0-installer-win.exe" "https://aka.doubaocdn.com/s/RV0bZYZzdw"
+          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.5.0-source.zip" "https://aka.doubaocdn.com/s/nm256saFd7"
+          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.5.0-docs.docx" "https://aka.doubaocdn.com/s/KW9TUIsJoc"
           ls -lh _rel
 
-      - name: Create releases
+      - name: Recreate releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euxo pipefail
-          if ! gh release view v1.3.1 >/dev/null 2>&1; then
-            gh release create v1.3.1 "_rel/AutoTagger-源码+exe-v1.3.1.zip" --title "v1.3.1 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.3.1：源码与 Windows 便携版 exe 完整包。下载解压后运行 AutoTagger.exe。"
-          fi
-          if ! gh release view v1.4.0 >/dev/null 2>&1; then
-            gh release create v1.4.0 "_rel/AutoTagger-便携版-v1.4.0.exe" "_rel/AutoTagger-安装版-v1.4.0.exe" "_rel/AutoTagger-源码编写版-v1.4.0.zip" "_rel/AutoTagger-使用说明与交付文档-v1.4.0.docx" --title "v1.4.0 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.4.0：提供 Windows 便携版、安装版、源码和交付文档。"
-          fi
-          if ! gh release view v1.5.0 >/dev/null 2>&1; then
-            gh release create v1.5.0 "_rel/AutoTagger-便携版-v1.5.0-Windows.exe" "_rel/AutoTagger-安装版-v1.5.0-Windows.exe" "_rel/AutoTagger-源码编写版-v1.5.0.zip" "_rel/AutoTagger-使用说明与交付文档-v1.5.0.docx" --title "v1.5.0 — AutoTagger 音乐元数据工坊" --notes "最新版本 v1.5.0：Windows 提供便携版与安装版；macOS 支持 Intel 与 Apple 芯片，可使用 build_macos.sh 或 GitHub Actions 自动构建。"
-          fi
+          for tag in v1.3.1 v1.4.0 v1.5.0; do
+            gh release delete "$tag" --yes --cleanup-tag || true
+          done
+          gh release create v1.3.1 "_rel/AutoTagger-v1.3.1-source-and-portable-win.zip" --title "v1.3.1 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.3.1：源码与 Windows 便携版 exe 完整包。下载解压后运行 AutoTagger.exe。"
+          gh release create v1.4.0 "_rel/AutoTagger-v1.4.0-portable-win.exe" "_rel/AutoTagger-v1.4.0-installer-win.exe" "_rel/AutoTagger-v1.4.0-source.zip" "_rel/AutoTagger-v1.4.0-docs.docx" --title "v1.4.0 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.4.0：提供 Windows 便携版、安装版、源码和交付文档。"
+          gh release create v1.5.0 "_rel/AutoTagger-v1.5.0-portable-win.exe" "_rel/AutoTagger-v1.5.0-installer-win.exe" "_rel/AutoTagger-v1.5.0-source.zip" "_rel/AutoTagger-v1.5.0-docs.docx" --title "v1.5.0 — AutoTagger 音乐元数据工坊" --notes "最新版本 v1.5.0：Windows 提供便携版与安装版；macOS 支持 Intel 与 Apple 芯片，提供通用便携版（由 macOS 构建工作流生成）。"
+          gh release list
