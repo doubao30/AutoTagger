@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   publish:
@@ -18,30 +19,62 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Cancel older publish runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          for status in in_progress queued; do
+            gh api "repos/${{ github.repository }}/actions/workflows/publish.yml/runs?status=$status&per_page=50" --jq '.workflow_runs[].id' 2>/dev/null | while read -r rid; do
+              if [ -n "$rid" ] && [ "$rid" != "${{ github.run_id }}" ]; then
+                gh api -X POST "repos/${{ github.repository }}/actions/runs/$rid/cancel" || true
+              fi
+            done
+          done
+
       - name: Download release assets
         run: |
           set -euxo pipefail
           mkdir -p _rel
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.3.1-source-and-portable-win.zip" "https://aka.doubaocdn.com/s/0cA89MfnCk"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.4.0-portable-win.exe" "https://aka.doubaocdn.com/s/4sHDVrmLob"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.4.0-installer-win.exe" "https://aka.doubaocdn.com/s/kQEvEvePNV"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.4.0-source.zip" "https://aka.doubaocdn.com/s/d9w0W2RuOI"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.4.0-docs.docx" "https://aka.doubaocdn.com/s/JFX5vDUKp9"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.5.0-portable-win.exe" "https://aka.doubaocdn.com/s/fAAwa1N4bZ"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.5.0-installer-win.exe" "https://aka.doubaocdn.com/s/RV0bZYZzdw"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.5.0-source.zip" "https://aka.doubaocdn.com/s/nm256saFd7"
-          curl -fL --retry 10 --retry-delay 5 -o "_rel/AutoTagger-v1.5.0-docs.docx" "https://aka.doubaocdn.com/s/KW9TUIsJoc"
+          cat > _rel/list.txt <<'EOF'
+          AutoTagger-v1.3.1-source-and-portable-win.zip https://aka.doubaocdn.com/s/0cA89MfnCk
+          AutoTagger-v1.4.0-portable-win.exe https://aka.doubaocdn.com/s/4sHDVrmLob
+          AutoTagger-v1.4.0-installer-win.exe https://aka.doubaocdn.com/s/kQEvEvePNV
+          AutoTagger-v1.4.0-source.zip https://aka.doubaocdn.com/s/d9w0W2RuOI
+          AutoTagger-v1.4.0-docs.docx https://aka.doubaocdn.com/s/JFX5vDUKp9
+          AutoTagger-v1.5.0-portable-win.exe https://aka.doubaocdn.com/s/fAAwa1N4bZ
+          AutoTagger-v1.5.0-installer-win.exe https://aka.doubaocdn.com/s/RV0bZYZzdw
+          AutoTagger-v1.5.0-source.zip https://aka.doubaocdn.com/s/nm256saFd7
+          AutoTagger-v1.5.0-docs.docx https://aka.doubaocdn.com/s/KW9TUIsJoc
+          EOF
+          sed -i 's/^ *//' _rel/list.txt
+          cat _rel/list.txt | xargs -P 4 -n 2 bash -c 'name="$1"; url="$2"; echo "Downloading $name"; curl -fL --connect-timeout 20 --max-time 900 --retry 20 --retry-delay 5 --retry-all-errors --speed-time 30 --speed-limit 500 -o "_rel/$name" "$url"' _
           ls -lh _rel
+          test -s _rel/AutoTagger-v1.3.1-source-and-portable-win.zip
+          test -s _rel/AutoTagger-v1.4.0-portable-win.exe
+          test -s _rel/AutoTagger-v1.4.0-installer-win.exe
+          test -s _rel/AutoTagger-v1.4.0-source.zip
+          test -s _rel/AutoTagger-v1.4.0-docs.docx
+          test -s _rel/AutoTagger-v1.5.0-portable-win.exe
+          test -s _rel/AutoTagger-v1.5.0-installer-win.exe
+          test -s _rel/AutoTagger-v1.5.0-source.zip
+          test -s _rel/AutoTagger-v1.5.0-docs.docx
 
-      - name: Recreate releases
+      - name: Publish releases with ASCII asset names
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euxo pipefail
-          for tag in v1.3.1 v1.4.0 v1.5.0; do
-            gh release delete "$tag" --yes --cleanup-tag || true
-          done
-          gh release create v1.3.1 "_rel/AutoTagger-v1.3.1-source-and-portable-win.zip" --title "v1.3.1 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.3.1：源码与 Windows 便携版 exe 完整包。下载解压后运行 AutoTagger.exe。"
-          gh release create v1.4.0 "_rel/AutoTagger-v1.4.0-portable-win.exe" "_rel/AutoTagger-v1.4.0-installer-win.exe" "_rel/AutoTagger-v1.4.0-source.zip" "_rel/AutoTagger-v1.4.0-docs.docx" --title "v1.4.0 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.4.0：提供 Windows 便携版、安装版、源码和交付文档。"
-          gh release create v1.5.0 "_rel/AutoTagger-v1.5.0-portable-win.exe" "_rel/AutoTagger-v1.5.0-installer-win.exe" "_rel/AutoTagger-v1.5.0-source.zip" "_rel/AutoTagger-v1.5.0-docs.docx" --title "v1.5.0 — AutoTagger 音乐元数据工坊" --notes "最新版本 v1.5.0：Windows 提供便携版与安装版；macOS 支持 Intel 与 Apple 芯片，提供通用便携版（由 macOS 构建工作流生成）。"
+          gh release delete v1.3.1 --yes --cleanup-tag || true
+          gh release delete v1.4.0 --yes --cleanup-tag || true
+          gh release delete v1.5.0 --yes --cleanup-tag || true
+          gh release create v1.3.1 --draft --title "v1.3.1 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.3.1：源码与 Windows 便携版 exe 完整包。下载解压后运行 AutoTagger.exe。"
+          gh release upload v1.3.1 "_rel/AutoTagger-v1.3.1-source-and-portable-win.zip" --clobber
+          gh release edit v1.3.1 --draft=false
+          gh release create v1.4.0 --draft --title "v1.4.0 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.4.0：提供 Windows 便携版、安装版、源码和交付文档。"
+          gh release upload v1.4.0 "_rel/AutoTagger-v1.4.0-portable-win.exe" "_rel/AutoTagger-v1.4.0-installer-win.exe" "_rel/AutoTagger-v1.4.0-source.zip" "_rel/AutoTagger-v1.4.0-docs.docx" --clobber
+          gh release edit v1.4.0 --draft=false
+          gh release create v1.5.0 --draft --title "v1.5.0 — AutoTagger 音乐元数据工坊" --notes "最新版本 v1.5.0：Windows 提供便携版与安装版；macOS 提供 Intel 与 Apple 芯片通用便携版。"
+          gh release upload v1.5.0 "_rel/AutoTagger-v1.5.0-portable-win.exe" "_rel/AutoTagger-v1.5.0-installer-win.exe" "_rel/AutoTagger-v1.5.0-source.zip" "_rel/AutoTagger-v1.5.0-docs.docx" --clobber
+          gh release edit v1.5.0 --draft=false
           gh release list
