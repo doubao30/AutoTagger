@@ -40,7 +40,7 @@ jobs:
           for tag in v1.4.0 v1.5.0; do
             gh release view "$tag" --json assets --jq '.assets[].name' | while read -r asset; do
               case "$asset" in
-                *installer-win.exe|*portable-macos-universal.zip|*便携版*|*安装版*)
+                *installer-win.exe|*portable-macos-universal.zip)
                   id="$(gh release view "$tag" --json assets --jq ".assets[] | select(.name == \"$asset\") | .id")"
                   if [ -n "$id" ]; then gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$id"; fi
                   ;;
@@ -59,22 +59,8 @@ jobs:
           import pathlib, re
           p = pathlib.Path('README.md')
           s = p.read_text(encoding='utf-8')
-          new = '''## 下载
-
-前往 [Releases](../../releases) 页面下载对应版本的 Windows 便携版。推荐使用最新的 **v1.5.0**：
-
-| 版本 | Windows 便携版 | 说明 |
-| --- | --- | --- |
-| v1.5.0 | `AutoTagger-v1.5.0-portable-win.exe` | 最新版本，单文件便携版，双击即可运行。 |
-| v1.4.0 | `AutoTagger-v1.4.0-portable-win.exe` | 历史版本，保留 Windows 便携版与源码。 |
-| v1.3.1 | `AutoTagger-v1.3.1-source-and-portable-win.zip` | 历史版本完整包，内含源码与 Windows 便携版 exe。 |
-
-- Windows 便携版是单文件 exe，双击即可运行，无需安装。
-- 每个版本同时提供源码压缩包与使用说明文档，可在对应 Release 中下载。
-- 当前 Releases 仅提供 Windows 便携版；macOS 版本暂不提供下载。
-
-'''
-          s2 = re.sub(r'## 下载\n.*?(?=## 软件截图)', new, s, count=1, flags=re.S)
+          new = "## 下载\n\n前往 [Releases](../../releases) 页面下载对应版本的 Windows 便携版。推荐使用最新的 **v1.5.0**：\n\n| 版本 | Windows 便携版 | 说明 |\n| --- | --- | --- |\n| v1.5.0 | `AutoTagger-v1.5.0-portable-win.exe` | 最新版本，单文件便携版，双击即可运行。 |\n| v1.4.0 | `AutoTagger-v1.4.0-portable-win.exe` | 历史版本，保留 Windows 便携版与源码。 |\n| v1.3.1 | `AutoTagger-v1.3.1-source-and-portable-win.zip` | 历史版本完整包，内含源码与 Windows 便携版 exe。 |\n\n- Windows 便携版是单文件 exe，双击即可运行，无需安装。\n- 每个版本同时提供源码压缩包与使用说明文档，可在对应 Release 中下载。\n- 当前 Releases 仅提供 Windows 便携版；macOS 版本暂不提供下载。\n\n"
+          s2 = re.sub(r'## 下载\n.*?(?=## 软件截图)', lambda m: new, s, count=1, flags=re.S)
           p.write_text(s2, encoding='utf-8')
           PYEOF
           git config user.name "AutoTagger Publisher"
