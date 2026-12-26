@@ -1,0 +1,44 @@
+name: Build macOS portable
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    name: Build macOS universal2 portable zip
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python 3.11 universal2
+        run: |
+          curl -L --fail -o python-3.11.9-macos11.pkg https://www.python.org/ftp/python/3.11.9/python-3.11.9-macos11.pkg
+          sudo installer -pkg python-3.11.9-macos11.pkg -target /
+
+      - name: Build portable zip
+        working-directory: versions/v1.5.0
+        env:
+          PYTHON_BIN: /Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11
+        run: bash build_macos.sh
+
+      - name: Upload macOS asset to v1.5.0 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euxo pipefail
+          cp "versions/v1.5.0/release/AutoTagger-便携版-v1.5.0-macOS.zip" "AutoTagger-v1.5.0-portable-macos-universal.zip"
+          ls -lh AutoTagger-v1.5.0-portable-macos-universal.zip
+          for i in $(seq 1 90); do
+            if gh release view v1.5.0 >/dev/null 2>&1; then break; fi
+            sleep 10
+          done
+          gh release view v1.5.0 >/dev/null
+          gh release upload v1.5.0 AutoTagger-v1.5.0-portable-macos-universal.zip --clobber
+          gh release view v1.5.0
