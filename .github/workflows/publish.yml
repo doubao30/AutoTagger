@@ -12,7 +12,7 @@ permissions:
   actions: write
 
 jobs:
-  publish:
+  cleanup:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,49 +32,55 @@ jobs:
             done
           done
 
-      - name: Download release assets
-        run: |
-          set -euxo pipefail
-          mkdir -p _rel
-          cat > _rel/list.txt <<'EOF'
-          AutoTagger-v1.3.1-source-and-portable-win.zip https://aka.doubaocdn.com/s/0cA89MfnCk
-          AutoTagger-v1.4.0-portable-win.exe https://aka.doubaocdn.com/s/4sHDVrmLob
-          AutoTagger-v1.4.0-installer-win.exe https://aka.doubaocdn.com/s/kQEvEvePNV
-          AutoTagger-v1.4.0-source.zip https://aka.doubaocdn.com/s/d9w0W2RuOI
-          AutoTagger-v1.4.0-docs.docx https://aka.doubaocdn.com/s/JFX5vDUKp9
-          AutoTagger-v1.5.0-portable-win.exe https://aka.doubaocdn.com/s/fAAwa1N4bZ
-          AutoTagger-v1.5.0-installer-win.exe https://aka.doubaocdn.com/s/RV0bZYZzdw
-          AutoTagger-v1.5.0-source.zip https://aka.doubaocdn.com/s/nm256saFd7
-          AutoTagger-v1.5.0-docs.docx https://aka.doubaocdn.com/s/KW9TUIsJoc
-          EOF
-          sed -i 's/^ *//' _rel/list.txt
-          cat _rel/list.txt | xargs -P 4 -n 2 bash -c 'name="$1"; url="$2"; echo "Downloading $name"; curl -fL --connect-timeout 20 --max-time 900 --retry 20 --retry-delay 5 --retry-all-errors --speed-time 30 --speed-limit 500 -o "_rel/$name" "$url"' _
-          ls -lh _rel
-          test -s _rel/AutoTagger-v1.3.1-source-and-portable-win.zip
-          test -s _rel/AutoTagger-v1.4.0-portable-win.exe
-          test -s _rel/AutoTagger-v1.4.0-installer-win.exe
-          test -s _rel/AutoTagger-v1.4.0-source.zip
-          test -s _rel/AutoTagger-v1.4.0-docs.docx
-          test -s _rel/AutoTagger-v1.5.0-portable-win.exe
-          test -s _rel/AutoTagger-v1.5.0-installer-win.exe
-          test -s _rel/AutoTagger-v1.5.0-source.zip
-          test -s _rel/AutoTagger-v1.5.0-docs.docx
-
-      - name: Publish releases with ASCII asset names
+      - name: Keep only Windows portable release assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euxo pipefail
-          gh release delete v1.3.1 --yes --cleanup-tag || true
-          gh release delete v1.4.0 --yes --cleanup-tag || true
-          gh release delete v1.5.0 --yes --cleanup-tag || true
-          gh release create v1.3.1 --draft --title "v1.3.1 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.3.1：源码与 Windows 便携版 exe 完整包。下载解压后运行 AutoTagger.exe。"
-          gh release upload v1.3.1 "_rel/AutoTagger-v1.3.1-source-and-portable-win.zip" --clobber
-          gh release edit v1.3.1 --draft=false
-          gh release create v1.4.0 --draft --title "v1.4.0 — AutoTagger 音乐元数据工坊" --notes "历史版本 v1.4.0：提供 Windows 便携版、安装版、源码和交付文档。"
-          gh release upload v1.4.0 "_rel/AutoTagger-v1.4.0-portable-win.exe" "_rel/AutoTagger-v1.4.0-installer-win.exe" "_rel/AutoTagger-v1.4.0-source.zip" "_rel/AutoTagger-v1.4.0-docs.docx" --clobber
-          gh release edit v1.4.0 --draft=false
-          gh release create v1.5.0 --draft --title "v1.5.0 — AutoTagger 音乐元数据工坊" --notes "最新版本 v1.5.0：Windows 提供便携版与安装版；macOS 提供 Intel 与 Apple 芯片通用便携版。"
-          gh release upload v1.5.0 "_rel/AutoTagger-v1.5.0-portable-win.exe" "_rel/AutoTagger-v1.5.0-installer-win.exe" "_rel/AutoTagger-v1.5.0-source.zip" "_rel/AutoTagger-v1.5.0-docs.docx" --clobber
-          gh release edit v1.5.0 --draft=false
+          for tag in v1.4.0 v1.5.0; do
+            gh release view "$tag" --json assets --jq '.assets[].name' | while read -r asset; do
+              case "$asset" in
+                *installer-win.exe|*portable-macos-universal.zip|*便携版*|*安装版*)
+                  id="$(gh release view "$tag" --json assets --jq ".assets[] | select(.name == \"$asset\") | .id")"
+                  if [ -n "$id" ]; then gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$id"; fi
+                  ;;
+              esac
+            done
+          done
+          gh release edit v1.4.0 --notes "历史版本 v1.4.0：提供 Windows 便携版、源码压缩包和交付文档。"
+          gh release edit v1.5.0 --notes "最新版本 v1.5.0：提供 Windows 便携版、源码压缩包和交付文档。"
           gh release list
+          for tag in v1.3.1 v1.4.0 v1.5.0; do echo "== $tag"; gh release view "$tag" --json assets --jq '.assets[].name'; done
+
+      - name: Update README download section
+        run: |
+          set -euxo pipefail
+          python3 - <<'PYEOF'
+          import pathlib, re
+          p = pathlib.Path('README.md')
+          s = p.read_text(encoding='utf-8')
+          new = '''## 下载
+
+前往 [Releases](../../releases) 页面下载对应版本的 Windows 便携版。推荐使用最新的 **v1.5.0**：
+
+| 版本 | Windows 便携版 | 说明 |
+| --- | --- | --- |
+| v1.5.0 | `AutoTagger-v1.5.0-portable-win.exe` | 最新版本，单文件便携版，双击即可运行。 |
+| v1.4.0 | `AutoTagger-v1.4.0-portable-win.exe` | 历史版本，保留 Windows 便携版与源码。 |
+| v1.3.1 | `AutoTagger-v1.3.1-source-and-portable-win.zip` | 历史版本完整包，内含源码与 Windows 便携版 exe。 |
+
+- Windows 便携版是单文件 exe，双击即可运行，无需安装。
+- 每个版本同时提供源码压缩包与使用说明文档，可在对应 Release 中下载。
+- 当前 Releases 仅提供 Windows 便携版；macOS 版本暂不提供下载。
+
+'''
+          s2 = re.sub(r'## 下载\n.*?(?=## 软件截图)', new, s, count=1, flags=re.S)
+          p.write_text(s2, encoding='utf-8')
+          PYEOF
+          git config user.name "AutoTagger Publisher"
+          git config user.email "doubao30@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Update download section for Windows portable releases"
+            git push
+          fi
