@@ -2,8 +2,8 @@
 
 AutoTagger 是一个完全独立、本地运行的音乐元数据刮削与标签编辑工具：自动识别歌名、歌手、专辑、年份、作词、作曲、封面和歌词，写入音频内嵌标签，并可按规则重命名、整理歌曲文件、导出封面和 LRC 歌词。
 
-- 平台：**Windows 10 / 11（x64）**、**macOS 10.15 Catalina 及以上**（Intel x86_64 与 Apple Silicon M 系列 arm64 通用）。
-- 版本形态：**只提供便携版**，不提供安装版，也不提供 Linux 版本。
+- 平台：**Windows 10 / 11（x64）**。
+- 版本形态：**只提供 Windows 便携版**，不提供安装版、macOS 或 Linux 版本。
 - 开源协议：**GPL-3.0-only**，详见 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`。
 - 作者 QQ：**730494540**（软件内“帮助”菜单也可查看并一键复制）。
 
@@ -15,14 +15,9 @@ AutoTagger 是一个完全独立、本地运行的音乐元数据刮削与标签
 
 | 系统 | 下载文件 | 使用方式 |
 | --- | --- | --- |
-| Windows 10/11 x64 | `AutoTagger-便携版-v1.5.0-Windows.exe` | 单文件便携版，双击即可运行，无需安装。 |
-| macOS 10.15+（Intel / M 系列通用） | `AutoTagger-便携版-v1.5.0-macOS.zip` | 解压得到 `AutoTagger.app`，放到任意目录双击运行，无需安装。 |
+| Windows 10/11 x64 | `AutoTagger-v1.5.0-portable-win.exe` | 单文件便携版，双击即可运行，无需安装。 |
 
-macOS 首次打开如果提示“无法打开，因为无法验证开发者”，请右键 `AutoTagger.app → 打开`，再点一次“打开”；或者在终端执行：
-
-```bash
-xattr -dr com.apple.quarantine "/你的路径/AutoTagger.app"
-```
+另提供 `AutoTagger-v1.5.0-source.zip` 源码包和 `AutoTagger-v1.5.0-docs.docx` 使用说明文档。
 
 ## 默认设置（v1.5.0）
 
@@ -60,24 +55,18 @@ xattr -dr com.apple.quarantine "/你的路径/AutoTagger.app"
 
 ## 从源码运行
 
-需要 Python 3.10 及以上（推荐 3.12）：
+需要 Python 3.10 及以上（推荐 3.12），在 Windows 上执行：
 
-```bash
+```powershell
 python -m venv .venv
-# Windows:
 .venv\Scripts\activate
-# macOS / Linux 终端:
-source .venv/bin/activate
-
 pip install -r requirements.txt
 python app.py
 ```
 
-Windows 也可以直接双击 `运行源码版.bat`；macOS 可运行 `运行源码版-macOS.command`。
+Windows 也可以直接双击 `运行源码版.bat`。
 
 ## 构建便携版
-
-### Windows 便携版
 
 在 Windows 上执行：
 
@@ -86,48 +75,12 @@ pip install -r requirements.txt
 python -m PyInstaller --clean --noconfirm AutoTagger.spec
 ```
 
-产物为 `dist/AutoTagger.exe`，重命名为 `AutoTagger-便携版-v1.5.0-Windows.exe` 即可。
-
-### macOS 通用便携版（Intel + M 系列）
-
-PyInstaller 不能在 Windows 或 Linux 上交叉编译 macOS 应用，需要在 macOS 上构建。要求：
-
-- macOS 10.15 及以上；
-- Python 3.11 **universal2**（python.org 官方安装包，不要用 Homebrew 的单架构 Python）；
-- 打包依赖固定为 PySide6 6.4.3 + PyInstaller 5.13.2（PySide6 6.5 起要求 macOS 11+）；
-- 目标系统版本 `MACOSX_DEPLOYMENT_TARGET=10.15`，输出 `universal2`（同时包含 x86_64 和 arm64）。
-
-在仓库目录执行：
-
-```bash
-bash build_macos.sh
-```
-
-只生成便携版 `release/AutoTagger-便携版-v1.5.0-macOS.zip`，不生成 DMG。未配置 `CODESIGN_IDENTITY` 时使用 ad-hoc 签名；首次打开可能需要在 Finder 里右键 `AutoTagger.app → 打开`。
-
-### 用 GitHub Actions 自动构建并发布（推荐）
-
-仓库已包含 `.github/workflows/build-portable.yml`：
-
-- 在 Actions 页面手动运行 **Build Portable Releases**，可以下载 `windows-portable` 和 `macos-portable` 两个 artifact 用于测试；
-- 推送 `v*` 标签（例如 `v1.5.0`）时，会自动构建 Windows 便携版 exe 与 macOS universal2 便携版 zip，并把两个文件附到对应的 GitHub Release；
-- 工作流使用 `windows-latest` 与 `macos-15-intel` 运行器；macOS 在 Intel 运行器上用 Python 3.11 universal2 生成 universal2 `.app`。
-
-具体发布步骤：
-
-```bash
-git tag v1.5.0
-git push origin v1.5.0
-```
+产物为 `dist/AutoTagger.exe`，对应发布文件名为 `AutoTagger-v1.5.0-portable-win.exe`。
 
 ## 命令行模式
 
 ```powershell
-# Windows 便携版
-AutoTagger-便携版-v1.5.0-Windows.exe --cli --dir "D:\Music" --dry-run
-
-# macOS 便携版
-/你的路径/AutoTagger.app/Contents/MacOS/AutoTagger --cli --dir "/Users/你/Music" --dry-run
+AutoTagger-v1.5.0-portable-win.exe --cli --dir "D:\Music" --dry-run
 ```
 
 ## 项目结构
@@ -135,15 +88,11 @@ AutoTagger-便携版-v1.5.0-Windows.exe --cli --dir "D:\Music" --dry-run
 ```text
 AutoTagger/
 ├─ autotagger/                  # 核心代码（UI、刮削源、歌词、封面、标签写入、整理引擎）
-├─ assets/                      # 图标（ico / png / icns）
-├─ docs/使用说明-macOS.txt      # macOS 便携版说明
-├─ .github/workflows/build-portable.yml
+├─ assets/                      # 图标（ico / png）
+├─ docs/                        # 使用说明文档
 ├─ app.py                       # 入口
 ├─ AutoTagger.spec              # Windows 便携版 PyInstaller 配置
-├─ AutoTagger-macOS.spec        # macOS universal2 配置
-├─ build_macos.sh               # macOS 便携版构建脚本
 ├─ requirements.txt
-├─ requirements-macos-build.txt
 ├─ LICENSE                      # GPL-3.0-only
 └─ THIRD_PARTY_NOTICES.md
 ```
@@ -154,7 +103,7 @@ AutoTagger/
 
 ## 版本记录
 
-- **v1.5.0**：新增 macOS 10.15+（Intel x86_64 + Apple Silicon arm64）universal2 支持；不再提供 Linux；改为只发布便携版；新增 GitHub Actions 自动构建 Windows / macOS 便携版。
+- **v1.5.0**：支持 Windows 10/11 x64 便携版；改为只发布 Windows 便携版；不再提供 Linux 版本；帮助菜单保留作者 QQ 730494540。
 - **v1.4.0**：帮助菜单加入作者 QQ 730494540；提供便携版与源码编写版。
 - **v1.3.1**：按用户指定确定默认设置与歌曲文件整理规则（默认不整理；LRC 跟随歌曲；`picture` 与歌手/专辑文件夹并列；默认重命名 `歌曲名 - 歌手`）。
 - **v1.3.0**：重构设置界面与元数据刮削流程。
