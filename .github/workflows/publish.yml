@@ -33,6 +33,22 @@ jobs:
             done
           done
 
+      - name: Add standalone v1.3.1 Windows portable exe
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 8 --retry-delay 3 -o /tmp/v131.zip "https://github.com/$GH_REPO/releases/download/v1.3.1/AutoTagger-v1.3.1-source-and-portable-win.zip"
+          python3 - <<'PY'
+          import zipfile
+          with zipfile.ZipFile('/tmp/v131.zip') as z:
+              data = z.read('AutoTagger/dist/AutoTagger.exe')
+          with open('/tmp/AutoTagger-v1.3.1-portable-win.exe', 'wb') as f:
+              f.write(data)
+          PY
+          gh release upload v1.3.1 /tmp/AutoTagger-v1.3.1-portable-win.exe --clobber
+          gh api "repos/$GH_REPO/releases/tags/v1.3.1" > /tmp/v1.3.1.json
+          rid="$(python3 -c "import json;print(json.load(open('/tmp/v1.3.1.json'))['id'])")"
+          gh api -X PATCH "repos/$GH_REPO/releases/$rid" -f body="历史版本 v1.3.1：Windows 便携版 exe，以及内含源码的完整包。"
+
       - name: Keep only Windows portable release assets and update notes
         run: |
           set -euxo pipefail
@@ -70,7 +86,7 @@ jobs:
           import pathlib, re
           p = pathlib.Path('README.md')
           s = p.read_text(encoding='utf-8')
-          new = "## 下载\n\n前往 [Releases](../../releases) 页面下载对应版本的 Windows 便携版。推荐使用最新的 **v1.5.0**：\n\n| 版本 | Windows 便携版 | 说明 |\n| --- | --- | --- |\n| v1.5.0 | `AutoTagger-v1.5.0-portable-win.exe` | 最新版本，单文件便携版，双击即可运行。 |\n| v1.4.0 | `AutoTagger-v1.4.0-portable-win.exe` | 历史版本，保留 Windows 便携版与源码。 |\n| v1.3.1 | `AutoTagger-v1.3.1-source-and-portable-win.zip` | 历史版本完整包，内含源码与 Windows 便携版 exe。 |\n\n- Windows 便携版是单文件 exe，双击即可运行，无需安装。\n- 每个版本同时提供源码压缩包与使用说明文档，可在对应 Release 中下载。\n- 当前 Releases 仅提供 Windows 便携版；macOS 版本暂不提供下载。\n\n"
+          new = "## 下载\n\n前往 [Releases](../../releases) 页面下载对应版本的 Windows 便携版。推荐使用最新的 **v1.5.0**：\n\n| 版本 | Windows 便携版 | 说明 |\n| --- | --- | --- |\n| v1.5.0 | `AutoTagger-v1.5.0-portable-win.exe` | 最新版本，单文件便携版，双击即可运行。 |\n| v1.4.0 | `AutoTagger-v1.4.0-portable-win.exe` | 历史版本，保留 Windows 便携版与源码。 |\n| v1.3.1 | `AutoTagger-v1.3.1-portable-win.exe` | 最早保留版本；完整包 `AutoTagger-v1.3.1-source-and-portable-win.zip` 同时包含源码。 |\n\n- Windows 便携版是单文件 exe，双击即可运行，无需安装。\n- 每个版本同时提供源码压缩包与使用说明文档，可在对应 Release 中下载。\n- 当前 Releases 仅提供 Windows 便携版；macOS 版本暂不提供下载。\n\n"
           s2 = re.sub(r'## 下载\n.*?(?=## 软件截图)', lambda m: new, s, count=1, flags=re.S)
           p.write_text(s2, encoding='utf-8')
           PYEOF
