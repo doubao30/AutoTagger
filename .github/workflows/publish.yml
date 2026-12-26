@@ -14,39 +14,48 @@ permissions:
 jobs:
   cleanup:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Cancel older publish runs
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -u
           for status in in_progress queued; do
-            gh api "repos/${{ github.repository }}/actions/workflows/publish.yml/runs?status=$status&per_page=50" --jq '.workflow_runs[].id' 2>/dev/null | while read -r rid; do
+            gh api "repos/$GH_REPO/actions/workflows/publish.yml/runs?status=$status&per_page=50" --jq '.workflow_runs[].id' 2>/dev/null | while read -r rid; do
               if [ -n "$rid" ] && [ "$rid" != "${{ github.run_id }}" ]; then
-                gh api -X POST "repos/${{ github.repository }}/actions/runs/$rid/cancel" || true
+                gh api -X POST "repos/$GH_REPO/actions/runs/$rid/cancel" || true
               fi
             done
           done
 
       - name: Keep only Windows portable release assets
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euxo pipefail
-          for tag in v1.4.0 v1.5.0; do
-            gh release view "$tag" --json assets --jq '.assets[].name' | while read -r asset; do
-              case "$asset" in
-                *installer-win.exe|*portable-macos-universal.zip)
-                  id="$(gh release view "$tag" --json assets --jq ".assets[] | select(.name == \"$asset\") | .id")"
-                  if [ -n "$id" ]; then gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$id"; fi
-                  ;;
-              esac
-            done
-          done
+          delete_asset() {
+            local tag="$1" name="$2" json="/tmp/$1.json"
+            gh release view "$tag" --json assets > "$json"
+            local aid
+            aid=$(TAG="$tag" NAME="$name" python3 - <<'PY'
+          import json, os
+          d = json.load(open('/tmp/' + os.environ['TAG'] + '.json'))
+          print(next((a['id'] for a in d.get('assets', []) if a['name'] == os.environ['NAME']), ''))
+          PY
+          )
+            if [ -n "$aid" ]; then
+              gh api -X DELETE "repos/$GH_REPO/releases/assets/$aid"
+              echo "Deleted $tag $name ($aid)"
+            else
+              echo "Not present: $tag $name"
+            fi
+          }
+          delete_asset v1.4.0 AutoTagger-v1.4.0-installer-win.exe
+          delete_asset v1.5.0 AutoTagger-v1.5.0-installer-win.exe
+          delete_asset v1.5.0 AutoTagger-v1.5.0-portable-macos-universal.zip
           gh release edit v1.4.0 --notes "历史版本 v1.4.0：提供 Windows 便携版、源码压缩包和交付文档。"
           gh release edit v1.5.0 --notes "最新版本 v1.5.0：提供 Windows 便携版、源码压缩包和交付文档。"
           gh release list
