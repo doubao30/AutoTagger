@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+build/
+dist/
+release/
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.zip
+*.7z
+config.json
+*.log
+.DS_Store
+Thumbs.db
