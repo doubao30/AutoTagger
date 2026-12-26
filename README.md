@@ -15,17 +15,17 @@ AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签
 
 ## 下载
 
-前往 [Releases](../../releases) 页面下载对应版本的便携版。推荐使用最新的 **v1.5.0**：
+前往 [Releases](../../releases) 页面下载对应版本的 Windows 便携版。推荐使用最新的 **v1.5.0**：
 
-| 版本 | Windows 便携版 | macOS 便携版 | 说明 |
-| --- | --- | --- | --- |
-| v1.5.0 | `AutoTagger-便携版-v1.5.0-Windows.exe` | `AutoTagger-便携版-v1.5.0-macOS.zip` | 支持 Windows 10/11 与 macOS 10.15+，仅便携版。 |
-| v1.4.0 | `AutoTagger-便携版-v1.4.0.exe` | — | 历史版本，保留原有 Windows 便携版、安装版与源码。 |
-| v1.3.1 | `AutoTagger-便携版-v1.3.1-Windows.exe` | — | 最早保留版本，确定默认设置与歌曲整理规则。 |
+| 版本 | Windows 便携版 | 说明 |
+| --- | --- | --- |
+| v1.5.0 | `AutoTagger-v1.5.0-portable-win.exe` | 最新版本，单文件便携版，双击即可运行。 |
+| v1.4.0 | `AutoTagger-v1.4.0-portable-win.exe` | 历史版本，保留 Windows 便携版与源码。 |
+| v1.3.1 | `AutoTagger-v1.3.1-source-and-portable-win.zip` | 历史版本完整包，内含源码与 Windows 便携版 exe。 |
 
 - Windows 便携版是单文件 exe，双击即可运行，无需安装。
-- macOS 便携版是 `AutoTagger.app` 的 zip 压缩包，解压后放到任意目录即可运行；首次打开如提示“无法打开，因为无法验证开发者”，请右键 `AutoTagger.app → 打开`，或在终端执行：
-  `xattr -dr com.apple.quarantine "/你的路径/AutoTagger.app"`
+- 每个版本同时提供源码压缩包与使用说明文档，可在对应 Release 中下载。
+- 当前 Releases 仅提供 Windows 便携版；macOS 版本暂不提供下载。
 
 ## 软件截图
 
