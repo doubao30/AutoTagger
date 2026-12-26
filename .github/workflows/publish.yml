@@ -33,11 +33,8 @@ jobs:
             done
           done
 
-      - name: Remove non-Windows-portable release assets
-        id: cleanup
-        continue-on-error: true
+      - name: Keep only Windows portable release assets and update notes
         run: |
-          exec > >(tee /tmp/cleanup.log) 2>&1
           set -euxo pipefail
           for tag in v1.4.0 v1.5.0; do
             gh api "repos/$GH_REPO/releases/tags/$tag" > "/tmp/$tag.json"
@@ -45,30 +42,28 @@ jobs:
           import json, os
           tag = os.environ['TAG']
           data = json.load(open('/tmp/' + tag + '.json'))
+          print(data['id'])
           for asset in data.get('assets', []):
               name = asset.get('name', '')
               if name.endswith('installer-win.exe') or name.endswith('portable-macos-universal.zip'):
-                  print(asset['id'])
+                  print('asset', asset['id'])
           PY
-            while read -r aid; do
-              if [ -n "$aid" ]; then gh api -X DELETE "repos/$GH_REPO/releases/assets/$aid"; fi
+            rel_id=""
+            while read -r kind aid; do
+              if [ "$kind" = "asset" ] && [ -n "$aid" ]; then
+                gh api -X DELETE "repos/$GH_REPO/releases/assets/$aid"
+              elif [ -n "$kind" ] && [ -z "$aid" ]; then
+                rel_id="$kind"
+              fi
             done < "/tmp/$tag.ids"
+            if [ "$tag" = "v1.4.0" ]; then
+              gh api -X PATCH "repos/$GH_REPO/releases/$rel_id" -f body="历史版本 v1.4.0：提供 Windows 便携版、源码压缩包和交付文档。"
+            else
+              gh api -X PATCH "repos/$GH_REPO/releases/$rel_id" -f body="最新版本 v1.5.0：提供 Windows 便携版、源码压缩包和交付文档。"
+            fi
           done
-          gh api -X PATCH "repos/$GH_REPO/releases/tags/v1.4.0" -f body="历史版本 v1.4.0：提供 Windows 便携版、源码压缩包和交付文档。"
-          gh api -X PATCH "repos/$GH_REPO/releases/tags/v1.5.0" -f body="最新版本 v1.5.0：提供 Windows 便携版、源码压缩包和交付文档。"
-
-      - name: Save cleanup failure log
-        if: steps.cleanup.outcome == 'failure'
-        run: |
-          cp /tmp/cleanup.log cleanup-log.txt || echo "no log" > cleanup-log.txt
-          git config user.name "AutoTagger Publisher"
-          git config user.email "doubao30@users.noreply.github.com"
-          git add cleanup-log.txt
-          git commit -m "Debug release cleanup failure" || true
-          git push || true
 
       - name: Update README download section
-        if: steps.cleanup.outcome == 'success'
         run: |
           set -euxo pipefail
           python3 - <<'PYEOF'
@@ -81,12 +76,9 @@ jobs:
           PYEOF
           git config user.name "AutoTagger Publisher"
           git config user.email "doubao30@users.noreply.github.com"
+          if [ -f cleanup-log.txt ]; then git rm -f cleanup-log.txt; fi
           git add README.md
           if ! git diff --cached --quiet; then
             git commit -m "Update download section for Windows portable releases"
             git push
           fi
-
-      - name: Fail if cleanup failed
-        if: steps.cleanup.outcome == 'failure'
-        run: exit 1
