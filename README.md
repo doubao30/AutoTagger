@@ -21,7 +21,7 @@ AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签
 | --- | --- | --- |
 | v1.5.0 | `AutoTagger-v1.5.0-portable-win.exe` | 最新版本，单文件便携版，双击即可运行。 |
 | v1.4.0 | `AutoTagger-v1.4.0-portable-win.exe` | 历史版本，保留 Windows 便携版与源码。 |
-| v1.3.1 | `AutoTagger-v1.3.1-source-and-portable-win.zip` | 历史版本完整包，内含源码与 Windows 便携版 exe。 |
+| v1.3.1 | `AutoTagger-v1.3.1-portable-win.exe` | 最早保留版本；完整包 `AutoTagger-v1.3.1-source-and-portable-win.zip` 同时包含源码。 |
 
 - Windows 便携版是单文件 exe，双击即可运行，无需安装。
 - 每个版本同时提供源码压缩包与使用说明文档，可在对应 Release 中下载。
