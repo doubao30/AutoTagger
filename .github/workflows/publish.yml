@@ -33,35 +33,42 @@ jobs:
             done
           done
 
-      - name: Keep only Windows portable release assets
+      - name: Remove non-Windows-portable release assets
+        id: cleanup
+        continue-on-error: true
         run: |
+          exec > >(tee /tmp/cleanup.log) 2>&1
           set -euxo pipefail
-          delete_asset() {
-            local tag="$1" name="$2" json="/tmp/$1.json"
-            gh release view "$tag" --json assets > "$json"
-            local aid
-            aid=$(TAG="$tag" NAME="$name" python3 - <<'PY'
+          for tag in v1.4.0 v1.5.0; do
+            gh api "repos/$GH_REPO/releases/tags/$tag" > "/tmp/$tag.json"
+            TAG="$tag" python3 - <<'PY' > "/tmp/$tag.ids"
           import json, os
-          d = json.load(open('/tmp/' + os.environ['TAG'] + '.json'))
-          print(next((a['id'] for a in d.get('assets', []) if a['name'] == os.environ['NAME']), ''))
+          tag = os.environ['TAG']
+          data = json.load(open('/tmp/' + tag + '.json'))
+          for asset in data.get('assets', []):
+              name = asset.get('name', '')
+              if name.endswith('installer-win.exe') or name.endswith('portable-macos-universal.zip'):
+                  print(asset['id'])
           PY
-          )
-            if [ -n "$aid" ]; then
-              gh api -X DELETE "repos/$GH_REPO/releases/assets/$aid"
-              echo "Deleted $tag $name ($aid)"
-            else
-              echo "Not present: $tag $name"
-            fi
-          }
-          delete_asset v1.4.0 AutoTagger-v1.4.0-installer-win.exe
-          delete_asset v1.5.0 AutoTagger-v1.5.0-installer-win.exe
-          delete_asset v1.5.0 AutoTagger-v1.5.0-portable-macos-universal.zip
-          gh release edit v1.4.0 --notes "历史版本 v1.4.0：提供 Windows 便携版、源码压缩包和交付文档。"
-          gh release edit v1.5.0 --notes "最新版本 v1.5.0：提供 Windows 便携版、源码压缩包和交付文档。"
-          gh release list
-          for tag in v1.3.1 v1.4.0 v1.5.0; do echo "== $tag"; gh release view "$tag" --json assets --jq '.assets[].name'; done
+            while read -r aid; do
+              if [ -n "$aid" ]; then gh api -X DELETE "repos/$GH_REPO/releases/assets/$aid"; fi
+            done < "/tmp/$tag.ids"
+          done
+          gh api -X PATCH "repos/$GH_REPO/releases/tags/v1.4.0" -f body="历史版本 v1.4.0：提供 Windows 便携版、源码压缩包和交付文档。"
+          gh api -X PATCH "repos/$GH_REPO/releases/tags/v1.5.0" -f body="最新版本 v1.5.0：提供 Windows 便携版、源码压缩包和交付文档。"
+
+      - name: Save cleanup failure log
+        if: steps.cleanup.outcome == 'failure'
+        run: |
+          cp /tmp/cleanup.log cleanup-log.txt || echo "no log" > cleanup-log.txt
+          git config user.name "AutoTagger Publisher"
+          git config user.email "doubao30@users.noreply.github.com"
+          git add cleanup-log.txt
+          git commit -m "Debug release cleanup failure" || true
+          git push || true
 
       - name: Update README download section
+        if: steps.cleanup.outcome == 'success'
         run: |
           set -euxo pipefail
           python3 - <<'PYEOF'
@@ -79,3 +86,7 @@ jobs:
             git commit -m "Update download section for Windows portable releases"
             git push
           fi
+
+      - name: Fail if cleanup failed
+        if: steps.cleanup.outcome == 'failure'
+        run: exit 1
