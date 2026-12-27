@@ -3,49 +3,62 @@
   <h1>Zero Auto Tagger 音乐元数据工坊</h1>
   <p><strong>Zero · 全自动音乐元数据刮削与标签编辑工具</strong></p>
   <p>
-    <img alt="平台" src="https://img.shields.io/badge/平台-Windows%2010%2F11%20x64-2f6f9f">
-    <img alt="版本" src="https://img.shields.io/badge/版本-v1.7.0-1f7a3b">
+    <img alt="平台" src="https://img.shields.io/badge/平台-Windows%2010%2F11%20x64%20%7C%20Android-2f6f9f">
+    <img alt="版本" src="https://img.shields.io/badge/版本-v1.8.0-1f7a3b">
     <img alt="协议" src="https://img.shields.io/badge/协议-GPL--3.0--only-555555">
   </p>
 </div>
 
 **Zero Auto Tagger**（前身 AutoTagger，作者 Zero）是一款完全独立、本地运行的音乐元数据刮削与标签编辑工具。它可以自动匹配多个音乐数据源，批量补全歌名、歌手、专辑、年份、作词、作曲、流派等元数据，写入音频内嵌标签，内嵌或导出封面，下载并整理 LRC 歌词，还可以按规则批量重命名和整理歌曲文件。
 
-> 支持 **Windows 10 / 11（x64）**，当前版本 **v1.7.0**。同时提供 **Windows 便携版** 与 **Windows 安装版**，并内置启动自动检查更新：优先访问 Gitee，失败时自动回退 GitHub；发现新版本时弹出提示并显示更新内容，点击“立即更新”后自动下载并安装。
+> 支持 **Windows 10 / 11（x64）** 与 **Android 手机（arm64-v8a，Android 9.0 及以上）**，当前版本 **v1.8.0**。Windows 提供便携版与安装版，Android 提供 APK 运行版；手机端完整保留全部功能，并同时适配横屏与竖屏。
 
 ## 下载
 
-前往 Releases 页面下载最新版 **v1.7.0**：
+前往 Releases 页面下载最新版 **v1.8.0**（优先 Gitee，GitHub 同步发布）：
 
-- GitHub Releases：<https://github.com/doubao30/ZeroAutoTagger/releases>
 - Gitee Releases：<https://gitee.com/zeroapp/ZeroAutoTagger/releases>
+- GitHub Releases：<https://github.com/doubao30/ZeroAutoTagger/releases>
 
 | 文件 | 说明 |
 | --- | --- |
-| `ZeroAutoTagger-v1.7.0-portable-win.exe` | **Windows 便携版**，单文件 exe，双击即用，无需安装。 |
-| `ZeroAutoTagger-v1.7.0-setup-win.exe` | **Windows 安装版**，双击进入安装向导；默认创建桌面快捷方式和开始菜单快捷方式，支持从系统“应用和功能”卸载。 |
-| `ZeroAutoTagger-v1.7.0-source.zip` | v1.7.0 对应源码包。 |
+| `ZeroAutoTagger-v1.8.0-portable-win.exe` | **Windows 便携版**，单文件 exe，双击即用，无需安装；支持启动检查更新，新版本下载到当前软件所在文件夹。 |
+| `ZeroAutoTagger-v1.8.0-setup-win.exe` | **Windows 安装版**，双击进入安装向导；默认创建桌面快捷方式和开始菜单快捷方式，支持从系统“应用和功能”卸载。 |
+| `ZeroAutoTagger-v1.8.0-android.apk` | **Android 手机版（运行版）**，支持横屏与竖屏，完整保留全部功能。 |
+| `ZeroAutoTagger-v1.8.0-source.zip` | v1.8.0 对应源码包。 |
 
-历史版本 v1.3.1、v1.4.0、v1.5.0、v1.5.1、v1.6.0 的源码与 Release 资产在 GitHub 与 Gitee 两个平台同步保留。
+历史版本 v1.3.1、v1.4.0、v1.5.0、v1.5.1、v1.6.0、v1.7.0 的源码与 Release 资产在 GitHub 与 Gitee 两个平台同步保留。
 
-### 安装版说明
+### Windows 安装版说明
 
 - 默认安装到当前用户的 `%LOCALAPPDATA%\Programs\ZeroAutoTagger`，无需管理员权限。
-- 默认勾选创建**桌面快捷方式**，并在开始菜单创建 **Zero Auto Tagger** 程序组（含主程序、使用说明、卸载入口）。
+- 默认勾选创建**桌面快捷方式**，并在开始菜单创建 **Zero Auto Tagger** 程序组（含主程序、卸载入口）。
 - 安装版会在程序目录生成 `unins000.exe`，自动更新时据此识别自身为安装版，下载 setup 安装包后静默覆盖安装并重启。
 
-### 自动检查更新
+### Android 手机版说明
+
+- 安装包适用于 Android 9.0 及以上、arm64-v8a 设备；首次安装需允许“安装未知来源应用”。
+- **竖屏**：顶部为标题栏与快捷动作，中间为内容区，底部导航切换「歌曲列表 / 歌曲信息 / 处理日志」；点「全部功能」可打开完整功能面板。
+- **横屏**：自动切换为左侧歌曲信息 + 右侧歌曲列表双栏布局，两边可同时查看操作。
+- **屏幕适配**：列表、歌曲详情、处理日志、全部功能面板、触控文件浏览器、更新提示与设置页均按手机屏幕宽度自适应；设置页窄屏自动换行。
+- **动画**：页面切换与弹层使用淡入动画，快捷动作与列表支持触控滑动。
+- **存储权限**：Android 13 及以上首次使用请按软件内提示在系统设置中授予“音乐和音频”或“所有文件访问权限”，以便读取并写入音乐文件标签；目录和文件选择使用软件内置的触控文件浏览器。
+- **更新检查**：Android 版启动时自动检查更新（Gitee 优先、GitHub 后备），发现新版本会显示版本号与更新内容，点击「前往下载」打开发布页获取最新 APK。
+
+### 自动检查更新（Windows）
 
 便携版与安装版都会在每次启动时自动检查更新（也可在“帮助 → 检查更新”手动检查）：
 
 1. 优先访问 **Gitee** 仓库 `zeroapp/ZeroAutoTagger` 的 Release；若 Gitee 无法访问或失败，自动回退到 **GitHub** 仓库 `doubao30/ZeroAutoTagger` 的 Release。
-2. 比较版本号发现新版本后，在软件内弹窗提示，显示版本号与**完整更新内容（更新日志）**；不会在用户不知情时静默下载。
-3. 用户点击“立即更新”后，自动下载与当前版本形态对应的安装包：便携版下载 `-portable-win.exe`，安装版下载 `-setup-win.exe`；点击“稍后提醒”可暂缓。
-4. 下载完成后：便携版退出并自动替换自身 exe 后重启；安装版静默运行安装包覆盖安装并重启。
-
-> Gitee 与 GitHub 两个更新源仓库地址均已内置，且 **Gitee 优先、GitHub 后备**；每次在 GitHub 或 Gitee 发布新版本时，Release 说明都会写明本次更新了什么内容。
+2. 比较版本号发现新版本后，在软件内弹窗提示，显示新版本号与**完整更新内容（更新日志）**，询问是否更新；不会在用户不知情时静默下载。
+3. 点击「立即更新」后自动下载对应的更新文件，Gitee 失败自动回退 GitHub：
+   - **便携版**：自动下载便携版到**当前软件所在文件夹**（便携版放在桌面就下载到桌面，放在下载文件夹就下载到下载文件夹），文件名格式为 `ZeroAutoTagger-v版本号.exe`，例如 `ZeroAutoTagger-v1.8.0.exe`；原软件不覆盖，下载完成后可立即运行新版本。
+   - **安装版**：自动下载 `-setup-win.exe`，静默覆盖安装并重启。
+4. 点击「稍后提醒」可暂缓本次更新。
 
 ## 软件截图
+
+### Windows 桌面版
 
 ![Zero Auto Tagger 主界面](screenshots/01-main.png)
 
@@ -65,7 +78,29 @@
 
 ![性能与其他](screenshots/05-about.png)
 
-性能与其他：超时时间、并发数量、界面语言，以及 Zero Auto Tagger v1.7.0、作者邮箱与“Gitee 优先、GitHub 回退”的自动更新说明。
+性能与其他：超时时间、并发数量、界面语言，以及 Zero Auto Tagger、作者邮箱与“Gitee 优先、GitHub 回退”的自动更新说明。
+
+### Android 手机版
+
+![Android 竖屏歌曲列表](screenshots/android-01-portrait-list.png)
+
+Android 竖屏：顶部快捷动作胶囊 + 歌曲列表 + 底部导航，触控按钮适配手指点击。
+
+![Android 竖屏歌曲信息](screenshots/android-02-portrait-detail.png)
+
+Android 竖屏歌曲信息：封面、标签字段、歌词预览。
+
+![Android 横屏双栏](screenshots/android-03-landscape-main.png)
+
+Android 横屏：左侧歌曲信息 + 右侧歌曲列表双栏布局。
+
+![Android 全部功能](screenshots/android-04-more.png)
+
+Android「全部功能」面板：按分类集中展示全部桌面功能，可在手机上执行完整流程。
+
+![Android 设置页](screenshots/android-05-settings.png)
+
+Android 设置页：顶部横向分页标签，窄屏选项自动换行。
 
 ## 主要功能
 
@@ -77,8 +112,8 @@
 - **批量重命名与整理**：默认重命名格式为 `歌曲名 - 歌手`；可按歌手或按专辑整理歌曲文件，LRC 始终跟随歌曲原文件，封面 `picture` 文件夹与歌手/专辑文件夹并列。
 - **本地运行**：所有音频处理都在本机完成，不需要上传音乐文件；软件不会收集你的音乐文件内容。
 - **Zero 音乐图标**：保留经典音乐图标（蓝色圆角方块 + 白色音符 + 绿色对勾），底部加入“zero auto TAGGER”品牌小字，象征把每首歌的音乐信息核对完整。
-- **双版本分发**：Windows 便携版（单文件即用）与 Windows 安装版（桌面快捷方式 + 开始菜单快捷方式）。
-- **启动检查更新**：每次启动自动检查 Gitee（优先）与 GitHub，发现新版本弹窗显示更新内容，点击“立即更新”后自动下载并安装。
+- **三端分发**：Windows 便携版（单文件即用）、Windows 安装版（桌面快捷方式 + 开始菜单快捷方式）与 Android APK 运行版（横竖屏适配）。
+- **启动检查更新**：每次启动自动检查 Gitee（优先）与 GitHub，发现新版本弹窗显示版本号与更新内容；便携版更新文件保留在当前软件所在文件夹。
 
 ## 默认设置
 
@@ -93,17 +128,19 @@
 
 ## 版本历史
 
-- **v1.7.0**：软件图标改回经典音乐图标（蓝色圆角方块 + 白色音符 + 绿色对勾），底部加入“zero auto TAGGER”品牌小字；软件名称统一规范为 **Zero Auto Tagger**（技术名 `ZeroAutoTagger`）；启动检查更新改为先弹窗提示并展示更新日志，点击“立即更新”后才下载安装（Gitee 优先、GitHub 回退）；安装版与便携版均支持；GitHub 与 Gitee 同步发布全部新旧版本。
-- **v1.6.0**：品牌整体升级为 **Zero Auto Tagger**（技术名/文件名/仓库名统一为 `ZeroAutoTagger`）；启用带 **Z** 元素的新图标与新版截图；新增 **Windows 安装版**（默认创建桌面与开始菜单快捷方式），与便携版并行发布；便携版与安装版均新增启动自动检查更新（Gitee 优先、GitHub 回退），发现新版本自动下载对应资产并安装重启；GitHub 与 Gitee 同步发布。
-- **v1.5.1**：帮助菜单与关于页面联系方式更新为作者邮箱 **z18126222832@iCloud.com**，移除旧 QQ 联系方式；关于页面不再显示 macOS 支持信息；继续提供 Windows 10/11 x64 便携版。
-- **v1.5.0**：改为只提供 Windows 10/11 x64 便携版，单文件 exe，双击即用；不再提供 Linux 版本。
+- **v1.8.0**：新增 **Android APK 运行版**，完整保留全部功能，适配手机横屏 / 竖屏并加入页面淡入动画与触控布局；版本号递增至 v1.8.0；Windows 便携版更新机制改进：启动弹出更新提示，显示版本号与更新内容，点击更新后自动下载便携版到当前软件所在文件夹，命名为 `ZeroAutoTagger-v版本号.exe`，原软件不覆盖；安装版更新保持静默覆盖安装；GitHub 与 Gitee 同步发布，优先 Gitee。
+- **v1.7.0**：软件图标改回经典音乐图标（蓝色圆角方块 + 白色音符 + 绿色对勾），底部加入“zero auto TAGGER”品牌小字；软件名称统一规范为 **Zero Auto Tagger**；启动检查更新改为先弹窗提示并展示更新日志，点击“立即更新”后才下载安装（Gitee 优先、GitHub 回退）；安装版与便携版均支持。
+- **v1.6.0**：品牌整体升级为 **Zero Auto Tagger**；新增 Windows 安装版，与便携版并行发布；新增启动自动检查更新。
+- **v1.5.1**：帮助菜单与关于页面联系方式更新为作者邮箱 **z18126222832@iCloud.com**。
+- **v1.5.0**：改为只提供 Windows 10/11 x64 便携版，单文件 exe，双击即用。
 - **v1.4.0**：增加作者联系方式；提供 Windows 便携版与源码编写版。
-- **v1.3.1**：按用户指定的设置截图确定默认设置与“歌曲文件整理”规则（默认不整理；LRC 跟随歌曲文件；`picture` 与歌手/专辑文件夹并列；重命名默认“歌曲名 - 歌手”）。
+- **v1.3.1**：确定默认设置与“歌曲文件整理”规则。
 - **v1.3.0**：重构设置界面与元数据刮削流程。
 
 源码版本目录：
 
-- [versions/v1.7.0](versions/v1.7.0)（当前最新）
+- [versions/v1.8.0](versions/v1.8.0)（当前最新）
+- [versions/v1.7.0](versions/v1.7.0)
 - [versions/v1.6.0](versions/v1.6.0)
 - [versions/v1.5.1](versions/v1.5.1)
 - [versions/v1.5.0](versions/v1.5.0)
@@ -117,33 +154,39 @@
 ```powershell
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r versions/v1.7.0/requirements.txt
-python versions/v1.7.0/app.py
+pip install -r versions/v1.8.0/requirements.txt
+python versions/v1.8.0/app.py
 ```
 
-Windows 也可以直接双击 `versions/v1.7.0/运行源码版.bat`。
+Windows 也可以直接双击 `versions/v1.8.0/运行源码版.bat`。
 
-## 构建便携版与安装版
+## 构建便携版与安装版（Windows）
 
-在 Windows 上执行（以 v1.7.0 目录为例）：
+在 Windows 上执行（以 v1.8.0 目录为例）：
 
 ```powershell
-cd versions\v1.7.0
+cd versions\v1.8.0
 pip install -r requirements.txt
 python -m PyInstaller --clean --noconfirm ZeroAutoTagger.spec
 ```
 
-构建产物为 `dist\ZeroAutoTagger.exe`，对应发布文件名为 `ZeroAutoTagger-v1.7.0-portable-win.exe`。
+构建产物为 `dist\ZeroAutoTagger.exe`，对应发布文件名为 `ZeroAutoTagger-v1.8.0-portable-win.exe`。
 
-制作安装版需要安装 Inno Setup 6，并先准备文档：
+制作安装版需要安装 Inno Setup 6：
 
 ```powershell
-mkdir docs -Force
-copy ..\..\docs\ZeroAutoTagger-使用说明与交付文档-v1.7.0.docx docs\ZeroAutoTagger-使用说明与交付文档.docx
 iscc installer.iss
 ```
 
-构建产物为 `dist\ZeroAutoTagger-v1.7.0-setup-win.exe`。
+构建产物为 `dist\ZeroAutoTagger-v1.8.0-setup-win.exe`。
+
+## 构建 Android APK
+
+Android 版基于 PySide6 for Android（python-for-android / buildozer）构建：
+
+- 入口文件为 `app.py`（构建时复制为 `main.py`），手机端界面位于 `autotagger/mobile_ui.py`，自动根据 `platform_utils.is_android()` / 屏幕宽高选择触控布局。
+- `buildozer.spec` 需声明 `orientation = all`、`android.manifest.orientation = fullSensor`、`android.archs = arm64-v8a`、`requirements = python3,shiboken6,PySide6,mutagen,zhconv` 以及网络与音频存储权限。
+- 正式 APK 使用 PySide6 Android 官方工具打包，文件名为 `ZeroAutoTagger-v1.8.0-android.apk`。
 
 ## 开源协议与第三方组件
 
