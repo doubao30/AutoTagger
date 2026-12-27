@@ -22,7 +22,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $url = 'https://aka.doubaocdn.com/s/a4uoTQHXQV'
+          $url = 'https://aka.doubaocdn.com/s/X4Vjia9GIt'
           Invoke-WebRequest -Uri $url -OutFile sync.zip -UseBasicParsing
           if ((Get-Item sync.zip).Length -lt 1000) { throw 'sync.zip download failed' }
           Expand-Archive -Path sync.zip -DestinationPath . -Force
