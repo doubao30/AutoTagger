@@ -92,21 +92,16 @@ jobs:
       - name: Create source archive
         shell: pwsh
         run: |
-          @'
-import zipfile
-from pathlib import Path
-root = Path(".").resolve()
-src = root / "versions" / "v1.6.0"
-out = src / "release" / "ZeroAutoTagger-v1.6.0-source.zip"
-out.parent.mkdir(parents=True, exist_ok=True)
-skip = {"build", "dist", "release", "__pycache__"}
-with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-    for p in src.rglob("*"):
-        if not p.is_file() or any(part in skip for part in p.relative_to(src).parts):
-            continue
-        z.write(p, p.relative_to(root))
-print("source zip:", out, out.stat().st_size)
-'@ | python -
+          $ErrorActionPreference = 'Stop'
+          $src = 'versions/v1.6.0'
+          $stage = 'source-stage'
+          Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory $stage | Out-Null
+          Get-ChildItem $src | Where-Object { $_.Name -notin @('build','dist','release') } | Copy-Item -Destination $stage -Recurse
+          New-Item -ItemType Directory -Force "$src/release" | Out-Null
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath "$src/release/ZeroAutoTagger-v1.6.0-source.zip" -Force
+          Remove-Item $stage -Recurse -Force
+          Get-Item "$src/release/ZeroAutoTagger-v1.6.0-source.zip" | Select-Object FullName, Length
 
       - name: List release assets
         shell: pwsh
