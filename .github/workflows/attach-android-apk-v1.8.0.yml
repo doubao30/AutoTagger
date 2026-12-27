@@ -14,8 +14,8 @@ jobs:
     steps:
       - name: Download APK and verify checksum
         run: |
-          curl -fL --retry 5 -o ZeroAutoTagger-v1.8.0-android.apk "https://aka.doubaocdn.com/s/UsT1TMx5ht"
-          echo "86c66bb4d22c81597807fcb8db612fc595ac616ca57e0456bda11d6e869c2992  ZeroAutoTagger-v1.8.0-android.apk" | sha256sum -c -
+          curl -fL --retry 5 -o ZeroAutoTagger-v1.8.0-android.apk "https://aka.doubaocdn.com/s/8G34Mz3Nqy"
+          echo "311e9d8c40a5b25d88bc16d739f6775f298e34cbb18f4d1513121981cc0c1277  ZeroAutoTagger-v1.8.0-android.apk" | sha256sum -c -
       - name: Upload APK to release v1.8.0
         env:
           GH_TOKEN: ${{ github.token }}
