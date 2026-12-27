@@ -1,0 +1,67 @@
+name: Clean Docs Assets From Releases
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/cleanup-docx-assets.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync README and release notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://aka.doubaocdn.com/s/VCEeZVTXBg' -o sync.zip
+          unzip -o sync.zip -d .
+          rm -f sync.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md versions/v1.7.0/README.md release-notes
+          if ! git diff --cached --quiet; then
+            git commit -m 'Remove docx download docs and keep release assets to exe and source'
+            git push origin HEAD:main
+          fi
+
+      - name: Remove docs.docx assets and update release notes
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for tag in v1.4.0 v1.5.0 v1.5.1 v1.6.0 v1.7.0; do
+            echo "== $tag =="
+            gh release view "$tag" --json assets --jq '.assets[].name' | while IFS= read -r name; do
+              if [ -z "$name" ]; then continue; fi
+              echo "asset: $name"
+              case "$name" in
+                *-docs.docx)
+                  gh release delete-asset "$tag" "$name" --yes
+                  echo "deleted: $name"
+                  ;;
+              esac
+            done
+            if [ -f "release-notes/$tag.md" ]; then
+              gh release edit "$tag" --notes-file "release-notes/$tag.md"
+            fi
+          done
+
+      - name: Show final assets for all releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for tag in v1.3.1 v1.4.0 v1.5.0 v1.5.1 v1.6.0 v1.7.0; do
+            echo "== $tag =="
+            gh release view "$tag" --json name,assets --jq '.name, (.assets[].name)'
+          done
