@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-*/
+.pytest_cache/
+
+# 构建产物与发布包（exe、zip、dmg 等发到 GitHub Releases，不提交进仓库）
+build/
+dist/
+release/
+*.spec.bak
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.zip
+*.7z
+*.tar.gz
+ZeroAutoTagger-便携版-*
+ZeroAutoTagger-安装版-*
+
+# 旧安装脚本与历史交付文档（v1.5.0 起只发布便携版）
+installer.iss
+docs/ZeroAutoTagger-使用说明与交付文档.docx
+
+# 本地配置、日志与编辑器文件
+config.json
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 不把音频和歌词文件提交进开源仓库
+*.flac
+*.mp3
+*.m4a
+*.wav
+*.ogg
+*.ape
+*.lrc
