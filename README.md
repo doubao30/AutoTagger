@@ -4,22 +4,23 @@
   <p><strong>全自动音乐元数据刮削与标签编辑工具</strong></p>
   <p>
     <img alt="平台" src="https://img.shields.io/badge/平台-Windows%2010%2F11%20便携版-2f6f9f">
-    <img alt="版本" src="https://img.shields.io/badge/版本-v1.5.0-1f7a3b">
+    <img alt="版本" src="https://img.shields.io/badge/版本-v1.5.1-1f7a3b">
     <img alt="协议" src="https://img.shields.io/badge/协议-GPL--3.0--only-555555">
   </p>
 </div>
 
 AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签编辑工具，帮助你把本地音乐库整理得规范、完整、便于播放器识别。它可以自动匹配多个音乐数据源，批量补全歌名、歌手、专辑、年份、作词、作曲、流派等元数据，写入音频内嵌标签，内嵌或导出封面，下载并整理 LRC 歌词，还可以按规则批量重命名和整理歌曲文件。
 
-> 支持 **Windows 10 / 11（x64）**，当前版本 **v1.5.0**，仅提供单文件便携版，无需安装；不提供安装版、macOS 或 Linux 版本。
+> 支持 **Windows 10 / 11（x64）**，当前版本 **v1.5.1**，仅提供单文件便携版，无需安装；不提供安装版、macOS 或 Linux 版本。
 
 ## 下载
 
-前往 [Releases](../../releases) 页面下载对应版本的 Windows 便携版。推荐使用最新的 **v1.5.0**：
+前往 [Releases](../../releases) 页面下载对应版本的 Windows 便携版。推荐使用最新的 **v1.5.1**：
 
 | 版本 | Windows 便携版 | 说明 |
 | --- | --- | --- |
-| v1.5.0 | `AutoTagger-v1.5.0-portable-win.exe` | 最新版本，单文件便携版，双击即可运行。 |
+| v1.5.1 | `AutoTagger-v1.5.1-portable-win.exe` | 最新版本，单文件便携版，双击即可运行；联系方式更新为作者邮箱。 |
+| v1.5.0 | `AutoTagger-v1.5.0-portable-win.exe` | 历史版本，保留 Windows 便携版与源码。 |
 | v1.4.0 | `AutoTagger-v1.4.0-portable-win.exe` | 历史版本，保留 Windows 便携版与源码。 |
 | v1.3.1 | `AutoTagger-v1.3.1-portable-win.exe` | 最早保留版本；完整包 `AutoTagger-v1.3.1-source-and-portable-win.zip` 同时包含源码。 |
 
@@ -47,7 +48,7 @@ AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签
 
 ![性能与其他](screenshots/05-about.png)
 
-性能与其他：超时时间、并发数量、界面语言以及版本和作者信息。
+性能与其他：超时时间、并发数量、界面语言以及版本、作者邮箱等信息。
 
 ## 主要功能
 
@@ -58,7 +59,7 @@ AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签
 - **LRC 歌词管理**：自动匹配歌词源并另存为 `.lrc`，支持覆盖保存、时间轴清理、空白行清理、简繁转换和中英双语排版。
 - **批量重命名与整理**：默认重命名格式为 `歌曲名 - 歌手`；可按歌手或按专辑整理歌曲文件，LRC 始终跟随歌曲原文件，封面 `picture` 文件夹与歌手/专辑文件夹并列。
 - **本地运行**：所有音频处理都在本机完成，不需要上传音乐文件；软件不会收集你的音乐文件内容。
-- **Windows 便携版（v1.5.0）**：支持 Windows 10/11 x64，单文件 exe，双击即用，无需安装。
+- **Windows 便携版（v1.5.1）**：支持 Windows 10/11 x64，单文件 exe，双击即用，无需安装。
 
 ## 默认设置
 
@@ -73,16 +74,18 @@ AutoTagger 是一款完全独立、本地运行的音乐元数据刮削与标签
 
 ## 版本历史
 
-- **v1.5.0**：支持 Windows 10/11 x64 便携版，单文件 exe，双击即用；不再提供 Linux 版本；帮助菜单保留作者 QQ 730494540。
-- **v1.4.0**：帮助菜单加入作者 QQ 730494540；提供 Windows 便携版与源码编写版。
+- **v1.5.1**：帮助菜单与关于页面联系方式更新为作者邮箱 **z18126222832@iCloud.com**，移除旧 QQ 联系方式；关于页面不再显示 macOS 支持信息；继续仅提供 Windows 10/11 x64 便携版。
+- **v1.5.0**：改为只提供 Windows 10/11 x64 便携版，单文件 exe，双击即用；不再提供 Linux 版本。
+- **v1.4.0**：增加作者联系方式；提供 Windows 便携版与源码编写版。
 - **v1.3.1**：按用户指定的设置截图确定默认设置与“歌曲文件整理”规则（默认不整理；LRC 跟随歌曲文件；`picture` 与歌手/专辑文件夹并列；重命名默认“歌曲名 - 歌手”）。
 - **v1.3.0**：重构设置界面与元数据刮削流程。
 
-三个版本的源码分别保存在以下目录：
+四个版本的源码分别保存在以下目录：
 
 - [versions/v1.3.1](versions/v1.3.1)
 - [versions/v1.4.0](versions/v1.4.0)
 - [versions/v1.5.0](versions/v1.5.0)
+- [versions/v1.5.1](versions/v1.5.1)
 
 历史版本的 exe、源码压缩包和使用说明文档可在 [Releases](../../releases) 页面按版本下载。
 
@@ -106,7 +109,7 @@ pip install -r requirements.txt
 python -m PyInstaller --clean --noconfirm AutoTagger.spec
 ```
 
-构建产物为 `dist/AutoTagger.exe`，重命名为 `AutoTagger-便携版-v1.5.0-Windows.exe`。当前仅发布 Windows 便携版。
+构建产物为 `dist/AutoTagger.exe`，重命名为 `AutoTagger-v1.5.1-portable-win.exe`。当前仅发布 Windows 便携版。
 
 ## 开源协议与第三方组件
 
@@ -119,7 +122,6 @@ python -m PyInstaller --clean --noconfirm AutoTagger.spec
 
 ## 作者
 
-- 作者 QQ：**730494540**
-- 软件内“帮助”菜单也可查看并复制作者 QQ。
-
-欢迎下载使用、提交问题和提出改进建议。
+- 作者邮箱：**z18126222832@iCloud.com**
+- 软件内“帮助”菜单点击“有问题？请发邮件”可一键复制作者邮箱并弹窗提示。
+- 欢迎下载使用、通过邮箱反馈问题和提出改进建议。

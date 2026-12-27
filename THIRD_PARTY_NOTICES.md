@@ -10,13 +10,13 @@ AutoTagger 使用的第三方组件如下，它们各自的许可证与版权归
 | mutagen | 读取与写入音频元数据、封面、歌词标签 | GPL-2.0-or-later |
 | zhconv | 简繁中文转换 | GPL-2.0-or-later |
 | Python | 运行时 | PSF-2.0 |
-| PyInstaller | 打包 Windows / macOS 便携版（仅构建工具） | GPL-2.0-or-later（含 bootloader 例外条款） |
+| PyInstaller | 打包 Windows 便携版（仅构建工具） | GPL-2.0-or-later（含 bootloader 例外条款） |
 
 ## 为什么选择 GPL-3.0
 
 - `mutagen` 与 `zhconv` 使用 GPL 系列许可证，打包分发时需要遵守 GPL 的源代码开放要求。
 - GPL-2.0-or-later 允许按 GPL-3.0 使用；`PySide6` 也提供 GPL-3.0 选项。
-- 因此 AutoTagger 整体采用 GPL-3.0-only，与上述依赖兼容。发布便携版时，请同时提供对应版本的完整源码（即本仓库的源码与 `v1.5.0` 标签）。
+- 因此 AutoTagger 整体采用 GPL-3.0-only，与上述依赖兼容。发布便携版时，请同时提供对应版本的完整源码（即本仓库的源码与 `v1.5.1` 标签）。
 
 ## 分发注意
 
