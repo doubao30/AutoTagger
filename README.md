@@ -25,7 +25,6 @@
 | `ZeroAutoTagger-v1.7.0-portable-win.exe` | **Windows 便携版**，单文件 exe，双击即用，无需安装。 |
 | `ZeroAutoTagger-v1.7.0-setup-win.exe` | **Windows 安装版**，双击进入安装向导；默认创建桌面快捷方式和开始菜单快捷方式，支持从系统“应用和功能”卸载。 |
 | `ZeroAutoTagger-v1.7.0-source.zip` | v1.7.0 对应源码包。 |
-| `ZeroAutoTagger-v1.7.0-docs.docx` | v1.7.0 使用说明与交付文档。 |
 
 历史版本 v1.3.1、v1.4.0、v1.5.0、v1.5.1、v1.6.0 的源码与 Release 资产在 GitHub 与 Gitee 两个平台同步保留。
 
